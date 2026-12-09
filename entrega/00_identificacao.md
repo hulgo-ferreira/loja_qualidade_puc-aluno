@@ -21,7 +21,7 @@ Use `python tools/validar_entrega.py --atribuicao SUA_MATRICULA` para obter seus
 
 | Etapa | Hora de término (HH:MM) | Commit (hash curto) |
 |---|---|---|
-| 1. Instalação e verificação | <<PREENCHER>> | <<PREENCHER>> |
+| 1. Instalação e verificação | 21:36 | 246fdfb |
 | 2. Dados e quatro leituras | <<PREENCHER>> | <<PREENCHER>> |
 | 3. Modelo de risco | <<PREENCHER>> | <<PREENCHER>> |
 | 4. Casos com IA | <<PREENCHER>> | <<PREENCHER>> |
