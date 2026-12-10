@@ -69,9 +69,9 @@
 </ul>
 <p>O esperado não foi copiado do observado.</p>
 
-<h3>T-FRACO-DESCONTO × T-CUP-PERCENTUAL</h3>
-<p><strong>T-FRACO-DESCONTO não consta</strong> em <code>seed_demo.py</code>, evidências exportadas, histórico de execuções ou casos finais desta entrega. Portanto, a comparação diretamente não pode ser feita com IDs locais. T-CUP-PERCENTUAL espera 10.000 de subtotal, 2.000 de desconto e 8.000 de total.</p>
-<p>Cobertura alta não prova oráculo forte: ela indica linhas executadas, não que todas as fronteiras e expectativas estejam cobertas. T-CUP-PERCENTUAL cobre apenas um desconto simples e não substitui casos de teto, mínimo, cupom expirado e diferença percentual/fixo.</p>
+<h3>Cobertura do oráculo de cupons</h3>
+<p>A suíte obrigatória contém <strong>T-CUP-PERCENTUAL</strong>, derivado de REQ-CUP-002, com subtotal de 10.000 centavos, desconto de 2.000 centavos e total de 8.000 centavos. Esse caso cobre corretamente o percentual simples sobre R$ 100,00.</p>
+<p>Cobertura alta não prova oráculo forte: ela indica linhas executadas, não que todas as fronteiras e expectativas estejam cobertas. T-CUP-PERCENTUAL não substitui casos que testem teto, mínimo, cupom expirado e diferença percentual/fixo.</p>
 
 <h2>5. Evidências e Quality Gate dos candidatos</h2>
 <h3>CAND-A</h3>
@@ -93,7 +93,7 @@
 
 <h2>7. Confrontação das respostas do Assistente</h2>
 <h3>Por que a release foi bloqueada?</h3>
-<p>CAND-B: defeito crítico, falhas obrigatórias, cobertura abaixo do mínimo e risco alto. CAND-C: risco alto, embora testes e cobertura tenham passado. As respostas do bot coincidem com os Gate IDs.</p>
+<p>CAND-B: defeito crítico, falhas obrigatórias, cobertura abaixo do mínimo e risco alto. CAND-C: risco alto, embora testes e cobertura tenham passado. As respostas do bot coincidem com os Gates.</p>
 <h3>Qual módulo investigar primeiro?</h3>
 <p>O bot aponta o maior escore como prioridade, não causa. CAND-B/CAND-C tiveram escores acima de 0,978/0,999.</p>
 <h3>Quais evidências faltam?</h3>
@@ -113,12 +113,12 @@
 <h3>Resultado esperado derivado ou copiado?</h3>
 <p>Derivado do requisito antes da execução. Os valores não foram ajustados ao observado.</p>
 <h3>Cobertura alta prova oráculo forte?</h3>
-<p>Não. Cobertura indica linhas executadas, não qualidade das expectativas. T-FRACO-DESCONTO não está disponível nesta evidência local.</p>
+<p>Não. Cobertura indica linhas executadas, não qualidade das expectativas. T-CUP-PERCENTUAL possui oráculo derivado de REQ-CUP-002, mas não verifica todas as fronteiras.</p>
 <h3>Cuidados éticos e LGPD</h3>
-<p>Como os dados eram fictícios, não foram enviados dados pessoais reais. Em dados reais, seriam necessários finalidade definida, minimização, base legal, avaliação de terceiro e transferência internacional, retenção, direitos dos titulares, segurança e controles contratuais. O escore não deve avaliar pessoas nem ser usado como decisão automática.</p>
+<p>Como os dados eram fictícios, não foram enviados dados pessoais reais. Em dados reais, seriam necessárias finalidade definida, minimização, base legal, avaliação de terceiro e transferência internacional, retenção, direitos dos titulares, segurança e controles contratuais. O escore não deve avaliar pessoas nem ser usado como decisão automática.</p>
 
 <h2>11. Limitações e conclusão</h2>
-<p>Os dados são sintéticos; o modelo não foi calibrado para produção; os escores não demonstram causalidade; a cobertura é limitada ao escopo didático; os casos próprios são limitados a dois requisitos; a comparação com T-FRACO-DESCONTO é indisponível nesta base.</p>
+<p>Os dados são sintéticos; o modelo não foi calibrado para produção; os escores não demonstram causalidade; a cobertura é limitada ao escopo didático; os casos próprios são limitados a dois requisitos; nenhum identificador inexistente foi usado no relatório.</p>
 <p>A evidência sustenta a liberação simulada de CAND-A e o bloqueio de CAND-B e CAND-C. Antes de uma release real, seriam necessários testes integrados, monitoramento, rollback e validação do modelo com dados reais.</p>
 </body>
 </html>

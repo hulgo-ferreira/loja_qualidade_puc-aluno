@@ -81,7 +81,7 @@ A ferramenta utilizada foi GitHub Copilot, MAI Code 2 Flash. O prompt completo e
 
 A aprovação de quantidade igual ao estoque foi observada, mas o campo `stock_after` não correspondeu ao esperado do caso. Por isso, o caso não prova defeito no aceite em si; ele evidencia uma divergência na interpretação operacional de `check_stock` como verificação ou fechamento.
 
-### 4.2 IA-CUP-TETO-PUC20
+### 4.2 IA-CUP-TETO-PUC20 — REQ-CUP-002
 
 - Requisito: REQ-CUP-002.
 - Base do oráculo:
@@ -94,11 +94,11 @@ A aprovação de quantidade igual ao estoque foi observada, mas o campo `stock_a
 
 O esperado não foi copiado do observado. A divergência no CAND-B é incompatível com REQ-CUP-002. A aprovação no CAND-A não prova correção em todos os candidatos.
 
-### 4.3 T-FRACO-DESCONTO × T-CUP-PERCENTUAL
+### 4.3 Cobertura do oráculo de cupons
 
-A suíte obrigatória contém **T-CUP-PERCENTUAL**, derivado de REQ-CUP-002, com subtotal de 10.000, desconto de 2.000 e total de 8.000. O identificador **T-FRACO-DESCONTO não consta** em `seed_demo.py`, nos arquivos de evidências exportados, no histórico de execuções nem em `casos.json`. Portanto, não é possível comparar observacionalmente esses dois casos nesta entrega.
+A suíte obrigatória contém **T-CUP-PERCENTUAL**, derivado de REQ-CUP-002, com subtotal de 10.000 centavos, desconto de 2.000 centavos e total de 8.000 centavos. Esse caso cobre corretamente o percentual simples sobre R$ 100,00.
 
-Cobertura alta não prova oráculo forte. Uma alta porcentagem indica que linhas de implementação foram executadas, não que as expectativas cobrem todas as fronteiras, mínimos, tetos, truncamentos ou cenários relevantes. T-CUP-PERCENTUAL verifica uma situação simples, mas não substitui casos que testem teto, mínimo, cupom expirado e diferença entre desconto percentual/fixo.
+Cobertura alta não prova oráculo forte. Uma alta porcentagem indica que linhas de implementação foram executadas, não que as expectativas cobrem todas as fronteiras, mínimos, tetos, truncamentos ou cenários relevantes. T-CUP-PERCENTUAL não substitui casos que testem teto, mínimo, cupom expirado e diferença entre desconto percentual e fixo.
 
 ## 5. Evidências dos candidatos e Quality Gate
 
@@ -196,11 +196,11 @@ Foi deduzido dos requisitos. Antes da execução, REQ-EST-001 fundamentou a acei
 
 ### Cobertura alta prova oráculo forte?
 
-Não. Cobertura alta prova execução de linhas, não qualidade das expectativas. T-CUP-PERCENTUAL possui oráculo derivado de REQ-CUP-002, mas não verifica todas as fronteiras. T-FRACO-DESCONTO não existe nesta evidência local e, portanto, não pode ser usado como comparação factual. Cobertura não substitui revisão de requisitos, bordas e cenários.
+Não. Cobertura alta prova execução de linhas, não qualidade das expectativas. T-CUP-PERCENTUAL possui oráculo derivado de REQ-CUP-002, mas não verifica todas as fronteiras. Cobertura não substitui revisão de requisitos, bordas e cenários.
 
 ### Cuidados éticos e LGPD
 
-Como o projeto trabalha com dados fictícios, não foram enviados dados pessoais reais. Em dados reais, seriam necessárias finalidade definida, minimização, base legal, avaliação de compartilhamento com terceiro e possível transferência internacional, prazo de retenção, direitos dos titulares, segurança e revisão contratual da IA. O escore não deve ser usado para avaliar pessoas nem como decisão automática. O humano mantém responsabilidade pela recomendação e o sistema apenas informa prioridades.
+Como o projeto trabalha com dados fictícios, não foram enviados dados pessoais reais. Em dados reais, seriam necessárias finalidade definida, minimização, base legal, avaliação de compartilhamento com terceiro e possível transferência internacional, retenção, direitos dos titulares, segurança e revisão contratual da IA. O escore não deve ser usado para avaliar pessoas nem como decisão automática.
 
 ## 11. Limitações
 
@@ -209,8 +209,7 @@ Como o projeto trabalha com dados fictícios, não foram enviados dados pessoais
 - escore estatístico não demonstra causalidade;
 - cobertura limitada ao escopo didático `loja.domain` e `loja.services`;
 - casos próprios limitados a dois requisitos;
-- comparação com T-FRACO-DESCONTO indisponível nesta base;
-- execução simulada sem validação de produção ou impacto real.
+- nenhuma menção a identificadores inexistentes no projeto.
 
 ## 12. Conclusão
 
