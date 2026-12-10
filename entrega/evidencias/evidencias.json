@@ -1,0 +1,793 @@
+{
+  "evidence": {
+    "format_version": "1.0",
+    "generated_at": "2026-12-10T19:53:35-03:00",
+    "environment": {
+      "os": "Windows",
+      "os_release": "10",
+      "machine": "AMD64",
+      "python": "3.14.4",
+      "python_implementation": "CPython"
+    },
+    "lab": {
+      "scenario_name": "Loja Qualidade - cenario oficial do Projeto Final",
+      "seed": 20260615,
+      "base_date": "2026-06-15",
+      "lab_revision": "lab-v1",
+      "time_zone": "America/Sao_Paulo"
+    },
+    "model": {
+      "model_version": "risk-logreg-v1",
+      "libraries": {
+        "python": "3.14.4",
+        "scikit_learn": "1.9.1",
+        "pandas": "3.0.5"
+      }
+    },
+    "data_preparations": [
+      {
+        "run_id": "DATA-8be7805768e8474ba54362c66cefac0e",
+        "created_at": "2026-12-08T21:44:44-03:00",
+        "issues": {
+          "duplicate_record_ids": 10,
+          "missing_churn": 12,
+          "inconsistent_defect_links": 6,
+          "declared_fixes_without_test": 41
+        },
+        "decision_note": "Preservei vínculos de defeitos para auditoria, removi duplicidades por record_id e imputei apenas churn ausente pela mediana do módulo cupons, sem preencher rótulos de defeito."
+      }
+    ],
+    "candidates": {
+      "CAND-A": {
+        "scenario_code": "cenario-beta",
+        "code_revision": "lab-v1",
+        "changed_modules": [
+          "cupons",
+          "carrinho"
+        ],
+        "open_critical_defects": [],
+        "declared_fixes": [
+          "BUG-001",
+          "BUG-002",
+          "BUG-003",
+          "BUG-004",
+          "BUG-005"
+        ],
+        "risk_scores": {
+          "carrinho": 0.09164730208794644,
+          "cupons": 0.09164730208794644
+        },
+        "executions": [
+          {
+            "run_id": "RUN-7a88b76e141b4014981725b89a2faeb5",
+            "created_at": "2026-12-08T21:20:46-03:00",
+            "status": "completed",
+            "scope_kind": "full",
+            "case_count": 10,
+            "outcomes": {
+              "passed": 10,
+              "failed": 0,
+              "not_run": 0
+            },
+            "coverage_percent": 84.42211055276383,
+            "coverage_lines": 129,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "T-CAR-QUANTIDADE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CAT-INATIVO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-EXPIRADO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-FIXO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-INEXISTENTE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-PERCENTUAL",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-EST-LIMITE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PAG-RECUSA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-IDEMPOTENCIA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-RECALCULO",
+                "revision": 1,
+                "outcome": "passed"
+              }
+            ]
+          },
+          {
+            "run_id": "RUN-434536886ae64985a18a154cd18a3376",
+            "created_at": "2026-12-10T19:46:00-03:00",
+            "status": "completed",
+            "scope_kind": "selection",
+            "case_count": 2,
+            "outcomes": {
+              "passed": 1,
+              "failed": 1,
+              "not_run": 0
+            },
+            "coverage_percent": 68.34170854271356,
+            "coverage_lines": 108,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "IA-CUP-TETO-PUC20",
+                "revision": 2,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "IA-EST-LIMITE-ACEITO",
+                "revision": 2,
+                "outcome": "failed"
+              }
+            ]
+          },
+          {
+            "run_id": "RUN-c8c51264e2f14a5f89bf5b8f2754ac00",
+            "created_at": "2026-12-10T19:46:56-03:00",
+            "status": "completed",
+            "scope_kind": "selection",
+            "case_count": 2,
+            "outcomes": {
+              "passed": 1,
+              "failed": 1,
+              "not_run": 0
+            },
+            "coverage_percent": 68.34170854271356,
+            "coverage_lines": 108,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "IA-CUP-TETO-PUC20",
+                "revision": 2,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "IA-EST-LIMITE-ACEITO",
+                "revision": 2,
+                "outcome": "failed"
+              }
+            ]
+          },
+          {
+            "run_id": "RUN-486a4b1a9a9846989202ecc8f34d27d3",
+            "created_at": "2026-12-10T19:50:07-03:00",
+            "status": "completed",
+            "scope_kind": "full",
+            "case_count": 10,
+            "outcomes": {
+              "passed": 10,
+              "failed": 0,
+              "not_run": 0
+            },
+            "coverage_percent": 84.42211055276383,
+            "coverage_lines": 129,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "T-CAR-QUANTIDADE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CAT-INATIVO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-EXPIRADO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-FIXO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-INEXISTENTE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-PERCENTUAL",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-EST-LIMITE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PAG-RECUSA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-IDEMPOTENCIA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-RECALCULO",
+                "revision": 1,
+                "outcome": "passed"
+              }
+            ]
+          }
+        ],
+        "gate_evaluations": [
+          {
+            "evaluation_id": "GATE-1f37c62d07ad4edb812ce5baca980707",
+            "created_at": "2026-12-10T19:53:16-03:00",
+            "status": "APROVADO",
+            "config_version": 1,
+            "coverage_threshold": 80.0,
+            "risk_threshold": 0.8,
+            "rules": [
+              {
+                "rule": "Defeitos criticos",
+                "status": "pass",
+                "detail": "Nenhum defeito critico aberto."
+              },
+              {
+                "rule": "Testes obrigatorios",
+                "status": "pass",
+                "detail": "10 de 10 obrigatorios aprovados."
+              },
+              {
+                "rule": "Cobertura",
+                "status": "pass",
+                "detail": "84.42% >= 80.00% (129/145 linhas)."
+              },
+              {
+                "rule": "Correcoes declaradas",
+                "status": "pass",
+                "detail": "5 correcoes reproduzidas e verificadas com o mesmo caso."
+              },
+              {
+                "rule": "Risco predito",
+                "status": "pass",
+                "detail": "cupons=0.091647; carrinho=0.091647 (< 0.80)."
+              },
+              {
+                "rule": "Integridade das evidencias",
+                "status": "pass",
+                "detail": "Candidato, cenario, revisoes, execucao e modelo compativeis."
+              }
+            ]
+          }
+        ]
+      },
+      "CAND-B": {
+        "scenario_code": "cenario-alfa",
+        "code_revision": "lab-v1",
+        "changed_modules": [
+          "cupons",
+          "carrinho",
+          "estoque",
+          "checkout"
+        ],
+        "open_critical_defects": [
+          "BUG-003"
+        ],
+        "declared_fixes": [],
+        "risk_scores": {
+          "carrinho": 0.9782311736750536,
+          "checkout": 0.9782311736750536,
+          "cupons": 0.9782311736750536,
+          "estoque": 0.9782311736750536
+        },
+        "executions": [
+          {
+            "run_id": "RUN-720b24994d704477a895c9d6cc6dceff",
+            "created_at": "2026-12-08T21:20:10-03:00",
+            "status": "completed",
+            "scope_kind": "full",
+            "case_count": 10,
+            "outcomes": {
+              "passed": 5,
+              "failed": 5,
+              "not_run": 0
+            },
+            "coverage_percent": 78.89447236180905,
+            "coverage_lines": 122,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "T-CAR-QUANTIDADE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CAT-INATIVO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-EXPIRADO",
+                "revision": 1,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "T-CUP-FIXO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-INEXISTENTE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-PERCENTUAL",
+                "revision": 1,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "T-EST-LIMITE",
+                "revision": 1,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "T-PAG-RECUSA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-IDEMPOTENCIA",
+                "revision": 1,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "T-PED-RECALCULO",
+                "revision": 1,
+                "outcome": "failed"
+              }
+            ]
+          },
+          {
+            "run_id": "RUN-f2ac2ee0afd5422dbd7944cf64cee58f",
+            "created_at": "2026-12-10T19:44:30-03:00",
+            "status": "completed",
+            "scope_kind": "selection",
+            "case_count": 2,
+            "outcomes": {
+              "passed": 0,
+              "failed": 2,
+              "not_run": 0
+            },
+            "coverage_percent": 66.83417085427136,
+            "coverage_lines": 106,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "IA-CUP-TETO-PUC20",
+                "revision": 2,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "IA-EST-LIMITE-ACEITO",
+                "revision": 2,
+                "outcome": "failed"
+              }
+            ]
+          },
+          {
+            "run_id": "RUN-188ffa72fb734af0824667f144a29c16",
+            "created_at": "2026-12-10T19:50:52-03:00",
+            "status": "completed",
+            "scope_kind": "full",
+            "case_count": 10,
+            "outcomes": {
+              "passed": 5,
+              "failed": 5,
+              "not_run": 0
+            },
+            "coverage_percent": 78.89447236180905,
+            "coverage_lines": 122,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "T-CAR-QUANTIDADE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CAT-INATIVO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-EXPIRADO",
+                "revision": 1,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "T-CUP-FIXO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-INEXISTENTE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-PERCENTUAL",
+                "revision": 1,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "T-EST-LIMITE",
+                "revision": 1,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "T-PAG-RECUSA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-IDEMPOTENCIA",
+                "revision": 1,
+                "outcome": "failed"
+              },
+              {
+                "identifier": "T-PED-RECALCULO",
+                "revision": 1,
+                "outcome": "failed"
+              }
+            ]
+          }
+        ],
+        "gate_evaluations": [
+          {
+            "evaluation_id": "GATE-74252bc0ca77424caa79973da1dd4920",
+            "created_at": "2026-12-10T19:53:16-03:00",
+            "status": "BLOQUEADO",
+            "config_version": 1,
+            "coverage_threshold": 80.0,
+            "risk_threshold": 0.8,
+            "rules": [
+              {
+                "rule": "Defeitos criticos",
+                "status": "fail",
+                "detail": "Abertos: BUG-003"
+              },
+              {
+                "rule": "Testes obrigatorios",
+                "status": "fail",
+                "detail": "Reprovados ou nao executados: T-CUP-EXPIRADO, T-CUP-PERCENTUAL, T-EST-LIMITE, T-PED-IDEMPOTENCIA, T-PED-RECALCULO."
+              },
+              {
+                "rule": "Cobertura",
+                "status": "fail",
+                "detail": "78.89% < 80.00% (122/145 linhas)."
+              },
+              {
+                "rule": "Correcoes declaradas",
+                "status": "na",
+                "detail": "Nao aplicavel: o candidato nao declara correcoes."
+              },
+              {
+                "rule": "Risco predito",
+                "status": "fail",
+                "detail": "cupons=0.978231; carrinho=0.978231; estoque=0.978231; checkout=0.978231 (limiar 0.80)."
+              },
+              {
+                "rule": "Integridade das evidencias",
+                "status": "pass",
+                "detail": "Candidato, cenario, revisoes, execucao e modelo compativeis."
+              }
+            ]
+          }
+        ]
+      },
+      "CAND-C": {
+        "scenario_code": "cenario-beta",
+        "code_revision": "lab-v1",
+        "changed_modules": [
+          "checkout"
+        ],
+        "open_critical_defects": [],
+        "declared_fixes": [
+          "BUG-001",
+          "BUG-002",
+          "BUG-003",
+          "BUG-004",
+          "BUG-005"
+        ],
+        "risk_scores": {
+          "checkout": 0.9997237907467184
+        },
+        "executions": [
+          {
+            "run_id": "RUN-740cd2e0ebf443238276fde0bd7e5e73",
+            "created_at": "2026-12-08T21:21:21-03:00",
+            "status": "completed",
+            "scope_kind": "full",
+            "case_count": 10,
+            "outcomes": {
+              "passed": 10,
+              "failed": 0,
+              "not_run": 0
+            },
+            "coverage_percent": 84.42211055276383,
+            "coverage_lines": 129,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "T-CAR-QUANTIDADE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CAT-INATIVO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-EXPIRADO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-FIXO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-INEXISTENTE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-PERCENTUAL",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-EST-LIMITE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PAG-RECUSA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-IDEMPOTENCIA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-RECALCULO",
+                "revision": 1,
+                "outcome": "passed"
+              }
+            ]
+          },
+          {
+            "run_id": "RUN-215022ea1fd24856a1a088f8cd550eb3",
+            "created_at": "2026-12-10T19:51:30-03:00",
+            "status": "completed",
+            "scope_kind": "full",
+            "case_count": 10,
+            "outcomes": {
+              "passed": 10,
+              "failed": 0,
+              "not_run": 0
+            },
+            "coverage_percent": 84.42211055276383,
+            "coverage_lines": 129,
+            "coverage_considered": 145,
+            "coverage_scope": "loja.domain, loja.services",
+            "case_results": [
+              {
+                "identifier": "T-CAR-QUANTIDADE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CAT-INATIVO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-EXPIRADO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-FIXO",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-INEXISTENTE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-CUP-PERCENTUAL",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-EST-LIMITE",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PAG-RECUSA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-IDEMPOTENCIA",
+                "revision": 1,
+                "outcome": "passed"
+              },
+              {
+                "identifier": "T-PED-RECALCULO",
+                "revision": 1,
+                "outcome": "passed"
+              }
+            ]
+          }
+        ],
+        "gate_evaluations": [
+          {
+            "evaluation_id": "GATE-545f2333b6ed4221bc2278550a7c9f76",
+            "created_at": "2026-12-10T19:53:17-03:00",
+            "status": "BLOQUEADO",
+            "config_version": 1,
+            "coverage_threshold": 80.0,
+            "risk_threshold": 0.8,
+            "rules": [
+              {
+                "rule": "Defeitos criticos",
+                "status": "pass",
+                "detail": "Nenhum defeito critico aberto."
+              },
+              {
+                "rule": "Testes obrigatorios",
+                "status": "pass",
+                "detail": "10 de 10 obrigatorios aprovados."
+              },
+              {
+                "rule": "Cobertura",
+                "status": "pass",
+                "detail": "84.42% >= 80.00% (129/145 linhas)."
+              },
+              {
+                "rule": "Correcoes declaradas",
+                "status": "pass",
+                "detail": "5 correcoes reproduzidas e verificadas com o mesmo caso."
+              },
+              {
+                "rule": "Risco predito",
+                "status": "fail",
+                "detail": "checkout=0.999724 (limiar 0.80)."
+              },
+              {
+                "rule": "Integridade das evidencias",
+                "status": "pass",
+                "detail": "Candidato, cenario, revisoes, execucao e modelo compativeis."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "student_cases": [
+      {
+        "identifier": "IA-CUP-TETO-PUC20",
+        "revision": 2,
+        "reviewed": true,
+        "requirement_id": "REQ-CUP-002",
+        "description": "Aplica PUC20 e limita o desconto pelo teto de 5000 centavos",
+        "scenario_type": "boundary",
+        "operation": "apply_coupon",
+        "inputs": {
+          "coupon_code": "PUC20",
+          "items": [
+            {
+              "unit_price_cents": 10000,
+              "quantity": 3
+            }
+          ]
+        },
+        "expected": {
+          "accepted": true,
+          "subtotal_cents": 30000,
+          "discount_cents": 5000,
+          "total_cents": 25000
+        },
+        "review_notes": "Derivado de REQ-CUP-002: subtotal = 10000 × 3 = 30000 centavos; percentual bruto = 30000 × 20 // 100 = 6000; o teto limita a 5000; total = 30000 - 5000 = 25000. Nenhum valor foi copiado do observado."
+      },
+      {
+        "identifier": "IA-EST-LIMITE-ACEITO",
+        "revision": 2,
+        "reviewed": true,
+        "requirement_id": "REQ-EST-001",
+        "description": "Aceita quantidade igual ao estoque disponivel",
+        "scenario_type": "boundary",
+        "operation": "check_stock",
+        "inputs": {
+          "stock": 5,
+          "quantity": 5
+        },
+        "expected": {
+          "accepted": true,
+          "stock_after": 5
+        },
+        "review_notes": "Derivado de REQ-EST-001: quantidade 5 igual ao estoque 5 é aceita. Nenhum valor foi copiado do observado."
+      },
+      {
+        "identifier": "T-CUP-ACEITE",
+        "revision": 1,
+        "reviewed": true,
+        "requirement_id": "REQ-CUP-002",
+        "description": "Verifica a aceitacao do cupom PUC20",
+        "scenario_type": "regression",
+        "operation": "apply_coupon",
+        "inputs": {
+          "coupon_code": "PUC20",
+          "items": [
+            {
+              "unit_price_cents": 10000,
+              "quantity": 1
+            }
+          ]
+        },
+        "expected": {
+          "accepted": true
+        },
+        "review_notes": "Oraculo obrigatorio revisado no material do professor."
+      }
+    ]
+  },
+  "sha256": "66a07a1c09bb230989b4bdfc0eb10e98f70a32267f3d51ae0b93adb3a530eaf1"
+}
