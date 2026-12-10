@@ -27,4 +27,6 @@ Use `python tools/validar_entrega.py --atribuicao SUA_MATRICULA` para obter seus
 | 4. Casos com IA | 19:48 | ad5cb2e |
 | 5. Cobertura e Quality Gate | 19:54 | 9236e6d |
 | 6. Evidência ausente | 20:01 | de0e4d0 |
-| 7. Decisão, IA e ética, entrega | <<PREENCHER>> | <<PREENCHER>> |
+| 7. Decisão de release | 20:02 | 4b2faad |
+| 8. Uso de IA e reflexão ética | <<PREENCHER>> | <<PREENCHER>> |
+| 9. Fechamento, validação e entrega | <<PREENCHER>> | <<PREENCHER>> |
