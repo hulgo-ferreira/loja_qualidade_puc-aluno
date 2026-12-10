@@ -29,4 +29,4 @@ Use `python tools/validar_entrega.py --atribuicao SUA_MATRICULA` para obter seus
 | 6. Evidência ausente | 20:01 | de0e4d0 |
 | 7. Decisão de release | 20:02 | 4b2faad |
 | 8. Uso de IA e reflexão ética | 20:03 | a36fec5 |
-| 9. Fechamento, validação e entrega | 20:04 | <<PREENCHER>> |
+| 9. Fechamento, validação e entrega | 20:04 | 0ef5b4e |
