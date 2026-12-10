@@ -1,3 +1,5 @@
+f42f0a1|2026-12-10T20:37:54-03:00|Hulgo|entrega: adiciona roteiro e apresentacao
+565f19a|2026-12-10T20:28:42-03:00|Hulgo|entrega: atualiza historico apos correcao
 ea20250|2026-12-10T20:28:10-03:00|Hulgo|entrega: corrige nomes no relatorio tecnico
 847f1cc|2026-12-10T20:19:42-03:00|Hulgo|entrega: atualiza historico com relatorio
 8caa964|2026-12-10T20:18:59-03:00|Hulgo|entrega: complementa relatorio tecnico
