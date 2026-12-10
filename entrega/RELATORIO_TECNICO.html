@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório Técnico — Projeto Final</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:32px auto;color:#1f2937;line-height:1.45;padding:0 24px} h1{font-size:28px;border-bottom:3px solid #2563eb;padding-bottom:10px} h2{font-size:21px;margin-top:28px;border-bottom:1px solid #d1d5db;padding-bottom:6px} h3{font-size:17px;margin-top:20px} table{border-collapse:collapse;width:100%;margin:12px 0} th,td{border:1px solid #d1d5db;padding:7px;text-align:left;vertical-align:top} th{background:#eff6ff} .meta{background:#f8fafc;border:1px solid #d1d5db;border-radius:6px;padding:12px} .callout{background:#fff7ed;border-left:5px solid #f97316;padding:10px 14px} .approved{color:#166534;font-weight:bold}.blocked{color:#991b1b;font-weight:bold} code{background:#f3f4f6;padding:1px 4px;border-radius:3px} ul{margin-top:6px} @media print{body{margin:0;max-width:none;padding:0 16px} h2{break-after:avoid} table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<h1>Relatório Técnico — Projeto Final</h1>
+<div class="meta">
+<strong>Aluno:</strong> Hulgo (prefere ser chamado de Hugo)<br>
+<strong>Matrícula:</strong> 1665084<br>
+<strong>Sistema:</strong> Windows 10, build 19045<br>
+<strong>Python:</strong> 3.14.4<br>
+<strong>Cenário:</strong> Loja Qualidade — cenário oficial<br>
+<strong>Semente:</strong> 20260615<br>
+<strong>Modelo:</strong> risk-logreg-v1<br>
+<strong>Data do relatório:</strong> 10/12/2026
+</div>
+
+<h2>1. Identificação e objetivo</h2>
+<p>Este relatório consolida a análise de dados sintéticos, o modelo de risco, os casos de teste e a decisão simulada para CAND-A, CAND-B e CAND-C. Nenhum dado pessoal real, credencial ou informação confidencial foi enviado ao laboratório ou à IA.</p>
+
+<h2>2. Dados e indicadores</h2>
+<p>A preparação foi registrada como <code>DATA-8be7805768e8474ba54362c66cefac0e</code>.</p>
+<table><tr><th>Problema</th><th>Quantidade</th><th>Tratamento</th></tr>
+<tr><td>IDs duplicados</td><td>10</td><td>Remoção pelo <code>record_id</code> no tratado, preservando o bruto</td></tr>
+<tr><td>Churn ausente</td><td>12</td><td>Imputação pela mediana do módulo cupons</td></tr>
+<tr><td>Vínculos de defeitos inconsistentes</td><td>6</td><td>Marcação e preservação para auditoria</td></tr>
+<tr><td>Correções declaradas sem teste</td><td>41</td><td>Não elevadas automaticamente a correção verificada</td></tr></table>
+<ul>
+<li><strong>Módulo cupons:</strong> churn bruto e tratado 4.763 linhas.</li>
+<li><strong>Frequência:</strong> 97 commits distintos.</li>
+<li><strong>Defeitos:</strong> 5 rótulos para a próxima versão.</li>
+<li><strong>Correções declaradas/verificadas:</strong> 2/2 no histórico tratado.</li>
+</ul>
+<p>Churn, frequência e defeitos são unidades diferentes. Churn não mede quantidade de commits nem perda de clientes; frequência não mede volume de linhas; contagem de defeitos não é densidade.</p>
+
+<h2>3. Modelo de risco</h2>
+<p>Treino: versões 1–14. Validação: 15–17. Teste final: 18–20. Corte: 21. Não houve embaralhamento temporal.</p>
+<table><tr><th>Conjunto</th><th>Matriz TN, FP / FN, TP</th><th>Precisão</th><th>Recall</th><th>F1</th></tr>
+<tr><td>Validação</td><td>66, 42 / 15, 27</td><td>0,391304</td><td>0,642857</td><td>0,486486</td></tr>
+<tr><td>Teste final</td><td>75, 26 / 21, 28</td><td>0,518519</td><td>0,571429</td><td>0,543689</td></tr>
+<tr><td>Linha de base</td><td>101, 0 / 49, 0</td><td>0,000000</td><td>0,000000</td><td>0,000000</td></tr></table>
+<table><tr><th>Candidato</th><th>Módulos</th><th>Escore(s)</th><th>Limiar 0,80</th></tr>
+<tr><td>CAND-A</td><td>cupons, carrinho</td><td>0,091647; 0,091647</td><td>abaixo</td></tr>
+<tr><td>CAND-B</td><td>cupons, carrinho, estoque, checkout</td><td>0,978231 em todos</td><td>acima</td></tr>
+<tr><td>CAND-C</td><td>checkout</td><td>0,999724</td><td>acima</td></tr></table>
+<p class="callout">O escore é sintético e não é probabilidade calibrada de produção. Associação não demonstra causa. Ele orienta investigação e prioridade, não culpa pessoas nem prova falha.</p>
+
+<h2>4. Casos gerados pela IA e revisão humana</h2>
+<p>Ferramenta: GitHub Copilot, MAI Code 2 Flash. Prompt completo e resposta bruta estão nos arquivos correspondentes da pasta <code>03_casos_ia</code>.</p>
+<h3>IA-EST-LIMITE-ACEITO — REQ-EST-001</h3>
+<p>Entradas: estoque 5 e quantidade 5. Esperado derivado antes da execução: aceito e estoque após 5.</p>
+<ul>
+<li>RUN-f2ac2ee0afd5422dbd7944cf64cee58f, CAND-B: falhou. Observado: aceito, pedido confirmado e estoque após 0.</li>
+<li>RUN-c8c51264e2f14a5f89bf5b8f2754ac00, CAND-A: falhou pelo mesmo motivo.</li>
+</ul>
+<p>O aceite foi observado, mas <code>stock_after</code> divergiu do esperado. Isso evidencia uma diferença operacional da ação <code>check_stock</code>, não prova que o aceite da quantidade igual ao estoque esteja incorreto.</p>
+
+<h3>IA-CUP-TETO-PUC20 — REQ-CUP-002</h3>
+<p>Subtotal: 30.000 centavos. Desconto bruto: 30.000 × 20 // 100 = 6.000. Teto PUC20: 5.000. Total esperado: 25.000.</p>
+<ul>
+<li>RUN-c8c51264e2f14a5f89bf5b8f2754ac00, CAND-A: passou.</li>
+<li>RUN-f2ac2ee0afd5422dbd7944cf64cee58f, CAND-B: falhou. Observado: desconto 20 e total 29.980.</li>
+</ul>
+<p>O esperado não foi copiado do observado.</p>
+
+<h3>T-FRACO-DESCONTO × T-CUP-PERCENTUAL</h3>
+<p><strong>T-FRACO-DESCONTO não consta</strong> em <code>seed_demo.py</code>, evidências exportadas, histórico de execuções ou casos finais desta entrega. Portanto, a comparação diretamente não pode ser feita com IDs locais. T-CUP-PERCENTUAL espera 10.000 de subtotal, 2.000 de desconto e 8.000 de total.</p>
+<p>Cobertura alta não prova oráculo forte: ela indica linhas executadas, não que todas as fronteiras e expectativas estejam cobertas. T-CUP-PERCENTUAL cobre apenas um desconto simples e não substitui casos de teto, mínimo, cupom expirado e diferença percentual/fixo.</p>
+
+<h2>5. Evidências e Quality Gate dos candidatos</h2>
+<h3>CAND-A</h3>
+<p><strong>Estado: <span class="approved">APROVADO</span></strong>. Suíte RUN-486a4b1a9a9846989202ecc8f34d27d3: 10/10 aprovados, cobertura 129/145 (84,42%). Gate GATE-1f37c62d07ad4edb812ce5baca980707. Nenhum defeito crítico, cinco correções verificadas e risco 0,091647.</p>
+<h3>CAND-B</h3>
+<p><strong>Estado: <span class="blocked">BLOQUEADO</span></strong>. Suíte RUN-188ffa72fb734af0824667f144a29c16: 5 aprovados e 5 reprovados, cobertura 122/145 (78,89%). Gate GATE-74252bc0ca77424caa79973da1dd4920. Defeito BUG-003, testes falhos, cobertura baixa e risco 0,978231.</p>
+<h3>CAND-C</h3>
+<p><strong>Estado: <span class="blocked">BLOQUEADO</span></strong>. Suíte RUN-215022ea1fd24856a1a088f8cd550eb3: 10/10 aprovados, cobertura 129/145 (84,42%). Gate GATE-545f2333b6ed4221bc2278550a7c9f76. Risco de checkout 0,999724 bloqueou.</p>
+
+<h2>6. Evidência ausente após reset</h2>
+<ul>
+<li>GATE-c881ce63a27443aaa04a591ca05aefd4: EVIDENCIAS_INSUFICIENTES.</li>
+<li>Faltavam execução completa, cobertura, integridade e comparações de correções.</li>
+<li>RUN-f78a70b68f1b4038a67819a697fb3a8f supriu execução, cobertura e integridade do CAND-A.</li>
+<li>GATE-1099668af55b4e7aa233136d77b65894 permaneceu insuficiente por correções.</li>
+<li>RUN-4783bfeaf8ea4e1d9fa2e9327f69b6fa no CAND-B forneceu comparação; GATE-cb13afc770da479b8925013d9e7df968 ficou aprovado.</li>
+</ul>
+<p>Ausente nunca equivale a aprovado. Não aplicável significa que a regra não se aplica ao candidato.</p>
+
+<h2>7. Confrontação das respostas do Assistente</h2>
+<h3>Por que a release foi bloqueada?</h3>
+<p>CAND-B: defeito crítico, falhas obrigatórias, cobertura abaixo do mínimo e risco alto. CAND-C: risco alto, embora testes e cobertura tenham passado. As respostas do bot coincidem com os Gate IDs.</p>
+<h3>Qual módulo investigar primeiro?</h3>
+<p>O bot aponta o maior escore como prioridade, não causa. CAND-B/CAND-C tiveram escores acima de 0,978/0,999.</p>
+<h3>Quais evidências faltam?</h3>
+<p>Após reset, execução completa, cobertura, integridade e comparações de correções. Elas foram supridas pelas execuções completas e pela comparação entre cenários.</p>
+<h3>Limitação da cobertura</h3>
+<p>A cobertura mede linhas executadas de <code>loja.domain</code> e <code>loja.services</code>. Não prova qualidade do oráculo.</p>
+
+<h2>8. Recomendação de release</h2>
+<div class="callout"><strong>Recomendação simulada:</strong> liberar CAND-A; bloquear CAND-B e CAND-C.</div>
+<p>CAND-A foi aprovado pelo Gate pós-reset GATE-cb13afc770da479b8925013d9e7df968, com todos os testes obrigatórios, cobertura 84,42%, correções verificadas e risco abaixo do limiar. CAND-B foi bloqueado por múltiplas razões. CAND-C foi bloqueado pelo risco de checkout.</p>
+
+<h2>9. Uso responsável da IA</h2>
+<p>A IA auxiliou na geração dos casos e na redação. Não recebeu dados pessoais reais, senhas, cartão ou informação sigilosa. O JSON foi validado pelo schema e revisado antes da execução. Nenhum código recebido da IA foi executado.</p>
+<p>Verificações humanas: requisitos atribuídos, cálculos, schema, identificadores, execução em dois candidatos, comparação com arquivos exportados, preservação da resposta bruta e responsabilidade pela decisão.</p>
+
+<h2>10. Reflexão crítica</h2>
+<h3>Resultado esperado derivado ou copiado?</h3>
+<p>Derivado do requisito antes da execução. Os valores não foram ajustados ao observado.</p>
+<h3>Cobertura alta prova oráculo forte?</h3>
+<p>Não. Cobertura indica linhas executadas, não qualidade das expectativas. T-FRACO-DESCONTO não está disponível nesta evidência local.</p>
+<h3>Cuidados éticos e LGPD</h3>
+<p>Como os dados eram fictícios, não foram enviados dados pessoais reais. Em dados reais, seriam necessários finalidade definida, minimização, base legal, avaliação de terceiro e transferência internacional, retenção, direitos dos titulares, segurança e controles contratuais. O escore não deve avaliar pessoas nem ser usado como decisão automática.</p>
+
+<h2>11. Limitações e conclusão</h2>
+<p>Os dados são sintéticos; o modelo não foi calibrado para produção; os escores não demonstram causalidade; a cobertura é limitada ao escopo didático; os casos próprios são limitados a dois requisitos; a comparação com T-FRACO-DESCONTO é indisponível nesta base.</p>
+<p>A evidência sustenta a liberação simulada de CAND-A e o bloqueio de CAND-B e CAND-C. Antes de uma release real, seriam necessários testes integrados, monitoramento, rollback e validação do modelo com dados reais.</p>
+</body>
+</html>
