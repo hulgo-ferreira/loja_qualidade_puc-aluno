@@ -1,3 +1,5 @@
+ea20250|2026-12-10T20:28:10-03:00|Hulgo|entrega: corrige nomes no relatorio tecnico
+847f1cc|2026-12-10T20:19:42-03:00|Hulgo|entrega: atualiza historico com relatorio
 8caa964|2026-12-10T20:18:59-03:00|Hulgo|entrega: complementa relatorio tecnico
 668ce84|2026-12-10T20:05:23-03:00|Hulgo|etapa 9: atualiza historico final
 2af3c81|2026-12-10T20:05:10-03:00|Hulgo|etapa 9: registra fechamento na linha do tempo
