@@ -1,4 +1,31 @@
 {
   "schema_version": "1.0",
-  "cases": []
+  "cases": [
+    {
+      "identifier": "IA-EST-LIMITE-ACEITO",
+      "requirement_id": "REQ-EST-001",
+      "description": "Aceita quantidade igual ao estoque disponivel",
+      "scenario_type": "boundary",
+      "operation": "check_stock",
+      "inputs": {"stock": 5, "quantity": 5},
+      "expected": {"accepted": true, "stock_after": 5}
+    },
+    {
+      "identifier": "IA-CUP-TETO-PUC20",
+      "requirement_id": "REQ-CUP-002",
+      "description": "Aplica PUC20 e limita o desconto pelo teto de 5000 centavos",
+      "scenario_type": "boundary",
+      "operation": "apply_coupon",
+      "inputs": {
+        "coupon_code": "PUC20",
+        "items": [{"unit_price_cents": 10000, "quantity": 3}]
+      },
+      "expected": {
+        "accepted": true,
+        "subtotal_cents": 30000,
+        "discount_cents": 5000,
+        "total_cents": 25000
+      }
+    }
+  ]
 }
