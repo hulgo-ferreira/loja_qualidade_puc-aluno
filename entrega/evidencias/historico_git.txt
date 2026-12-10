@@ -1,0 +1,16 @@
+a36fec5|2026-12-10T20:03:54-03:00|Hulgo|etapa 8: registra etica na linha do tempo
+bfef23a|2026-12-10T20:03:31-03:00|Hulgo|etapa 8: declara uso de IA e reflexao etica
+5c3eb59|2026-12-10T20:02:35-03:00|Hulgo|etapa 7: registra decisao na linha do tempo
+4b2faad|2026-12-10T20:02:10-03:00|Hulgo|etapa 7: decide release dos candidatos
+de0e4d0|2026-12-10T20:01:18-03:00|Hulgo|etapa 6: trata evidencia ausente
+f430533|2026-12-10T19:55:13-03:00|Hulgo|etapa 5: registra gate na linha do tempo
+9236e6d|2026-12-10T19:54:53-03:00|Hulgo|etapa 5: avalia cobertura e quality gate
+a553f32|2026-12-10T19:48:47-03:00|Hulgo|etapa 4: registra casos na linha do tempo
+ad5cb2e|2026-12-10T19:48:24-03:00|Hulgo|etapa 4: gera, revisa e executa casos com IA
+7a875ef|2026-12-10T19:40:54-03:00|Hulgo|etapa 3: registra modelo na linha do tempo
+66e5479|2026-12-10T19:39:45-03:00|Hulgo|etapa 3: interpreta modelo de risco
+b6719fc|2026-12-08T21:48:30-03:00|Hulgo|etapa 2: registra commit na linha do tempo
+e926504|2026-12-08T21:48:12-03:00|Hulgo|etapa 2: dados e indicadores de cupons
+311acc0|2026-12-08T21:38:00-03:00|Hulgo|etapa 1: registra linha do tempo
+246fdfb|2026-12-08T21:37:30-03:00|Hulgo|etapa 1: ambiente e atribuicao identificados
+3d5bbbd|2026-12-04T16:18:10-03:00|rodrigosantos|Laboratorio Loja Qualidade PUC - base do Projeto Final (fonte 8a67d47)
