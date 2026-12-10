@@ -32,7 +32,7 @@ A cobertura foi medida pelo aplicativo no escopo `loja.domain` e `loja.services`
 
 ## Evidência ausente (etapa 6)
 
-- Avaliação do Gate após o reset (GATE-..., do arquivo `evidencias_pos_reset.json`): <<PREENCHER>>
-- Regras com evidência ausente e o que faltava: <<PREENCHER>>
-- Diferença entre "ausente" e "não aplicável" e por que ausente nunca equivale a aprovado: <<PREENCHER>>
-- Ação que supriu a evidência e novo estado: <<PREENCHER>>
+- Avaliação do Gate após o reset (GATE-..., do arquivo `evidencias_pos_reset.json`): GATE-c881ce63a27443aaa04a591ca05aefd4, estado EVIDENCIAS_INSUFICIENTES.
+- Regras com evidência ausente e o que faltava: testes obrigatórios, cobertura e integridade ficaram sem execução completa compatível. Correções declaradas ficaram sem comparações pertinentes para BUG-001 a BUG-005.
+- Diferença entre "ausente" e "não aplicável" e por que ausente nunca equivale a aprovado: ausente significa que o dado necessário não existe ou não permite decidir; não aplicável significa que a regra não faz sentido para aquele candidato. Evidência ausente gera estado insuficiente e nunca é tratada como aprovação.
+- Ação que supriu a evidência e novo estado: executei RUN-f78a70b68f1b4038a67819a697fb3a8f, suíte completa do CAND-A, obtendo cobertura de 84,42% e 10/10 testes obrigatórios, mas GATE-1099668af55b4e7aa233136d77b65894 permaneceu insuficiente por falta de comparação das correções. Depois executei RUN-4783bfeaf8ea4e1d9fa2e9327f69b6fa no CAND-B; GATE-cb13afc770da479b8925013d9e7df968 ficou APROVADO, com cinco correções reproduzidas e verificadas.
